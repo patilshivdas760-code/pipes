@@ -1,0 +1,43 @@
+<p>
+  {{ number | currency }}
+</p>
+<p>
+  {{ number | date }}
+</p>
+
+<div class="col-md-12">
+  <div class="card">
+    <div class="card-body form-group">
+      <input class="form-control" type="text" [(ngModel)]="searchval" />
+      <select class="form-control">
+        <option value="select">search name</option>
+        <option value="select">search city</option>
+        <option value="select">search address</option>
+      </select>
+    </div>
+  </div>
+</div>
+<div>
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>SR NO</th>
+        <th>name</th>
+        <th>email</th>
+        <th>contact</th>
+        <th>address</th>
+        <th>city</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let t of filterarr | filter: searchval; let i = index">
+        <td>{{ i + 1 }}</td>
+        <td>{{ t.name }}</td>
+        <td>{{ t.email }}</td>
+        <td>{{ t.contact }}</td>
+        <td>{{ t.address }}</td>
+        <td>{{ t.city }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
